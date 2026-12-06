@@ -1,0 +1,8 @@
+{
+    "max-instances": "1",
+    "uuid": "timer@luanp",
+    "name": "Timer",
+    "description": "Provides timer functions",
+    "version": "0.1",
+    "prevent-decorations": false
+}
