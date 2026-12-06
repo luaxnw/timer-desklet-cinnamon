@@ -1,2 +1,11 @@
-# timer-desklet-cinnamon
-Desklet de timer desenvolvido para o Cinnamon da distro Linux Mint
+# Timer Desklet Cinnamon
+
+Desklet simples de timer em JavaScript para o ambiente **Cinnamon** (Linux Mint / Cinnamon).
+
+## Instalação
+
+Copie ou crie o diretório do desklet em `~/.local/share/cinnamon/desklets/<nome>@<criador>`, usando `timer@luanp` como padrão:
+
+```bash
+mkdir -p ~/.local/share/cinnamon/desklets/timer@luanp
+cp -r ./* ~/.local/share/cinnamon/desklets/timer@luanp/
