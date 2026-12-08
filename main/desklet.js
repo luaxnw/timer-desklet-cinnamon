@@ -1,30 +1,51 @@
 const Desklet = imports.ui.desklet;
 const St = imports.gi.St;
+const Mainloop = imports.mainloop
 
-function MyDesklet(metadata, desklet_id) {
-    this._init(metadata, desklet_id);
+class MyDesklet extends Desklet.Desklet {
+    constructor(metadata, deskletId) {
+        super(metadata, deskletId);
+        this.setHeader("Timer");
+
+        this._timeoutId = null;
+        this._counter = 0;
+        this._label = null;
+    }
+
+    on_desklet_added_to_desktop() {
+        this._label = new St.Label({ style_class: "counter-label" });
+        this.setContent(this._label);
+        this._updateUI();
+        this._runTimer();
+    }
+
+    _runTimer() {
+        this._stopTimer();
+
+        this._timeoutId = Mainloop.timeout_add_seconds(1, () => {
+            this._counter++;
+            this._updateUI();
+            return true;
+        });
+    }
+
+    _updateUI() {
+        this._label.set_text(`Counter: ${this._counter}`);
+    }
+
+    _stopTimer() {
+        if (this._timeoutId) {
+            Mainloop.source_remove(this._timeoutId);
+            this._timeoutId = null;
+        }
+    }
+
+    on_desklet_removed() {
+        this._stopTimer();
+    }
 }
 
-MyDesklet.prototype = {
-    __proto__: Desklet.Desklet.prototype,
 
-    _init: function(metadata, desklet_id) {
-        Desklet.Desklet.prototype._init.call(this, metadata, desklet_id);
-        this.setupUI();
-    },
-
-    setupUI(){
-        // creates container for one child
-        this.window = new St.Bin();
-        // creater a label with lest
-        this.text = new St.Label({text: "Timer"});
-        // adds label to container
-        this.window.add_actor(this.text);
-        // Sets the container as content actor of the desklet
-        this.setContent(this.window);
-    },
-}
-
-function main(metadata, desklet_id) {
-    return new MyDesklet(metadata, desklet_id);
+function main(metadata, deskletId) {
+    return new MyDesklet(metadata, deskletId);
 }
