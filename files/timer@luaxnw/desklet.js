@@ -1,7 +1,8 @@
 const Desklet = imports.ui.desklet;
 const St = imports.gi.St;
 const Mainloop = imports.mainloop
-import { Timer } from './timer.js';
+
+const Timer = require('./timer.js').Timer;
 
 const timer = new Timer();
 
@@ -20,14 +21,16 @@ class MyDesklet extends Desklet.Desklet {
     }
 
     on_desklet_added_to_desktop() {
-        this._label = new St.Label({ style_class: "counter-label" });
-        this.setContent(this._label);
-        this._updateUI();
-        this._runTimer();
+        this._setupLayout();
+
+        //this._label = new St.Label({ style_class: "counter-label" });
+        //this.setContent(this._label);
+        //this._updateUI();
+        //this._runTimer();
     }
 
     _setupLayout() {
-        const box = St.BoxLayout({ vertical: true });
+        const box = new St.BoxLayout({ vertical: true });
 
         const label = new St.Label({ text: "Timer" });
 
@@ -50,10 +53,34 @@ class MyDesklet extends Desklet.Desklet {
             hint_text: "Seconds"
         });
 
+        this._label = new St.Label({text: "Counter: 0"});
+
+        startButton.connect("clicked", ()=>{
+            this._getInputTime();
+            this._runTimer();
+        });
+
+        stopButton.connect("clicked",()=>{
+            this._stopTimer();
+        });
+
+        resetButton.connect("clicked", ()=>{
+            this._stopTimer();
+            this._counter = 0;
+            this._updateUI();
+        })
+
         box.add_child(label);
+
+        box.add_child(this._hoursEntry);
+        box.add_child(this._minutesEntry);
+        box.add_child(this._secondsEntry);
+
         box.add_child(startButton);
         box.add_child(stopButton);
         box.add_child(resetButton);
+
+        box.add_child(this._label);
 
         this.setContent(box);
     }
@@ -80,9 +107,9 @@ class MyDesklet extends Desklet.Desklet {
     }
 
     _getInputTime() {
-        const hours = parseInt(this._hoursEntry.get_text());
-        const minutes = parseInt(this._minutesEntry.get_text());
-        const seconds = parseInt(this._secondsEntry.get_text());
+        const hours = parseInt(this._hoursEntry.get_text()) || 0;
+        const minutes = parseInt(this._minutesEntry.get_text())|| 0;
+        const seconds = parseInt(this._secondsEntry.get_text())|| 0;
 
         timer.setTime(hours, minutes, seconds);
     }   
