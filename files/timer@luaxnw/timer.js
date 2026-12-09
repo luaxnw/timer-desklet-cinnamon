@@ -1,4 +1,4 @@
-class Timer {
+export class Timer {
     constructor(hours = 0, minutes = 0, seconds = 0) {
         this.hours = hours;
         this.minutes = minutes;
@@ -13,8 +13,14 @@ class Timer {
     setTime(hours, minutes, seconds) {
         if (hours >= 0 && hours < 24)
             this.hours = hours;
+        else
+            this.hours = 0;
+
         if (minutes >= 0 && minutes < 60)
             this.minutes = minutes;
+        else
+            this.minutes = 0;
+        
         if (seconds >= 0 && seconds < 60)
             this.seconds = seconds;
     }
