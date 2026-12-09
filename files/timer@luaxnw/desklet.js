@@ -19,6 +19,23 @@ class MyDesklet extends Desklet.Desklet {
         this._runTimer();
     }
 
+    _setupLayout() {
+        const box = St.BoxLayout({ vertical: true });
+
+        const label = new St.Label({ text: "Timer" });
+
+        const startButton = new St.Button({ label: "Start" });
+        const stopButton = new St.Button({ label: "Stop" });
+        const resetButton = new St.Button({ label: "Reset" });
+
+        box.add_child(label);
+        box.add_child(startButton);
+        box.add_child(stopButton);
+        box.add_child(resetButton);
+
+        this.setContent(box);
+    }
+
     _runTimer() {
         this._stopTimer();
 
