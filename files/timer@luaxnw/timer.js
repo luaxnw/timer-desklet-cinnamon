@@ -1,4 +1,4 @@
-export class Timer {
+var Timer = class Timer {
     constructor(hours = 0, minutes = 0, seconds = 0) {
         this.hours = hours;
         this.minutes = minutes;
