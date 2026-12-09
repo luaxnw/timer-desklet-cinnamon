@@ -1,6 +1,9 @@
 const Desklet = imports.ui.desklet;
 const St = imports.gi.St;
 const Mainloop = imports.mainloop
+import { Timer } from './timer.js';
+
+const timer = new Timer();
 
 class MyDesklet extends Desklet.Desklet {
     constructor(metadata, deskletId) {
@@ -10,6 +13,10 @@ class MyDesklet extends Desklet.Desklet {
         this._timeoutId = null;
         this._counter = 0;
         this._label = null;
+
+        this._hoursEntry = 0;
+        this._minutesEntry = 0;
+        this._secondsEntry = 0;
     }
 
     on_desklet_added_to_desktop() {
@@ -27,6 +34,21 @@ class MyDesklet extends Desklet.Desklet {
         const startButton = new St.Button({ label: "Start" });
         const stopButton = new St.Button({ label: "Stop" });
         const resetButton = new St.Button({ label: "Reset" });
+
+        this._hoursEntry = new St.Entry({
+            text: "0",
+            hint_text: "Hours"
+        });
+
+        this._minutesEntry = new St.Entry({
+            text: "0",
+            hint_text: "Minutes"
+        });
+
+        this._secondsEntry = new St.Entry({
+            text: "0",
+            hint_text: "Seconds"
+        });
 
         box.add_child(label);
         box.add_child(startButton);
@@ -56,6 +78,14 @@ class MyDesklet extends Desklet.Desklet {
             this._timeoutId = null;
         }
     }
+
+    _getInputTime() {
+        const hours = parseInt(this._hoursEntry.get_text());
+        const minutes = parseInt(this._minutesEntry.get_text());
+        const seconds = parseInt(this._secondsEntry.get_text());
+
+        timer.setTime(hours, minutes, seconds);
+    }   
 
     on_desklet_removed() {
         this._stopTimer();
