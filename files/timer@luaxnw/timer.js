@@ -32,7 +32,9 @@ class Timer {
     }
 
     resetTime() {
-
+        this.stopTime();
+        
+        this.remainingSeconds = this.initialSeconds;
     }
 
     tick() {
