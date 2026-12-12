@@ -1,0 +1,78 @@
+.timer-desklet-container {
+    width: 288px;
+    padding: 16px;
+    background-color: #000000;
+    border-radius: 14px;
+    font-family: "Poppins", "Ubuntu", "Noto Sans", sans-serif;
+}
+
+.timer-desklet-display {
+    width: 288px;
+    font-size: 3em;
+    font-weight: bold;
+    color: #98ffc8;
+    text-align: center;
+    padding: 6px 0 14px 0;
+}
+
+.timer-desklet-buttons {
+    width: 288px;
+    padding: 0;
+}
+
+.timer-desklet-button {
+    width: 88px;
+    margin: 3px;
+    padding: 8px 0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.95em;
+    color: #00281a;
+    background-color: #98ffc8;
+    border: solid 1px #98ffc8;
+    border-radius: 8px;
+}
+
+.timer-desklet-button:hover {
+    background-color: #c4ffe0;
+    border-color: #c4ffe0;
+}
+
+.timer-desklet-button:active {
+    background-color: #5fe3a1;
+    border-color: #5fe3a1;
+}
+
+.timer-desklet-inputs {
+    width: 288px;
+    padding: 14px 0 0 0;
+}
+
+.timer-desklet-field-label {
+    width: 96px;
+    font-size: 0.85em;
+    color: #7fdcae;
+    text-align: center;
+    padding: 0 0 3px 0;
+}
+
+.timer-desklet-entry {
+    width: 70px;
+    margin: 0 6px;
+    padding: 6px;
+    text-align: center;
+    font-size: 1.05em;
+    color: #98ffc8;
+    background-color: #0b1a13;
+    border: solid 1px #3eb489;
+    border-radius: 8px;
+    caret-color: #98ffc8;
+    caret-size: 1px;
+    selection-background-color: #3eb489;
+    selected-color: #000000;
+}
+
+.timer-desklet-entry:focus {
+    border-color: #98ffc8;
+    background-color: #102a1d;
+}
