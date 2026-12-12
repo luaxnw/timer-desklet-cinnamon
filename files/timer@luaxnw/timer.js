@@ -23,6 +23,11 @@ var Timer = class Timer {
         
         if (seconds >= 0 && seconds < 60)
             this.seconds = seconds;
+        else
+            this.seconds = 0;
+
+        this.initialSeconds = this.convertsToSeconds();
+        this.remainingSeconds = this.initialSeconds;
     }
 
     convertsToSeconds() {
@@ -30,7 +35,8 @@ var Timer = class Timer {
     }
 
     startTime() {
-        this.running = true;
+        if (this.remainingSeconds > 0)
+            this.running = true;
     }
 
     stopTime() {
@@ -44,7 +50,8 @@ var Timer = class Timer {
     }
 
     tick() {
-        this.remainingSeconds--;
+        if (this.remainingSeconds > 0 && this.running)
+            this.remainingSeconds--;
     }
 
     getRemainingSeconds() {
